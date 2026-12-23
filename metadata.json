@@ -1,0 +1,6 @@
+{
+  "name": "Geetha Tuition Centre (GTC)",
+  "description": "Complete Tuition Centre Management System for Geetha Tuition Centre (GTC) — Committed to Academic Excellence & Conceptual Clarity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

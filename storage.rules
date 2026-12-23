@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'rajnithes3@gmail.com';
+    }
+
+    function isValidUploadSize() {
+      return request.resource.size > 0 && request.resource.size <= 10 * 1024 * 1024;
+    }
+
+    // Public branding assets & consent-verified gallery images
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidUploadSize() &&
+        request.resource.contentType.matches('image/(png|jpeg|webp)');
+      allow delete: if isAdmin();
+    }
+
+    // Restricted learning materials & student records (Admin write, authenticated read)
+    match /materials/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() && isValidUploadSize() &&
+        request.resource.contentType.matches('(application/pdf|image/(png|jpeg|webp)|text/plain|application/msword|application/vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document)');
+      allow delete: if isAdmin();
+    }
+
+    // Default deny for all other paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

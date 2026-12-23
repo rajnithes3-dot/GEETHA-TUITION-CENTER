@@ -1,0 +1,1409 @@
+GEETHA TUITION CENTRE (GTC)
+COMPLETE SYSTEM DEVELOPMENT SPECIFICATION
+Academic Year 2026–2027
+Tagline: Committed to Academic Excellence & Conceptual Clarity
+________________________________________
+PART 1 – PROJECT OVERVIEW
+1.1 Project Objective
+Develop a complete Tuition Centre Management System for Geetha Tuition Centre (GTC).
+The system must contain:
+1.	Public Website.
+2.	Admin Portal.
+3.	Teacher Portal.
+4.	Student Portal.
+5.	Parent Portal.
+6.	Centralized Database.
+7.	Master Control Panel.
+8.	Secure Authentication.
+9.	Android-compatible interface.
+All portals must use one centralized Firebase production database.
+1.2 Technology Stack
+Component	Technology
+Frontend	React + TypeScript
+Styling	Tailwind CSS
+Icons	Lucide React
+Backend	Firebase
+Database	Cloud Firestore
+Authentication	Firebase Authentication
+File Storage	Firebase Storage
+Backend Logic	Firebase Cloud Functions
+Hosting	Firebase Hosting
+Development	VS Code
+Version Control	Git + GitHub
+________________________________________
+PART 2 – PUBLIC WEBSITE
+The public website must be accessible without login.
+2.1 Navigation Menu
+•	Home
+•	About Us
+•	Explore
+•	Admissions
+•	Announcements
+•	Gallery
+•	Contact Us
+•	Login
+2.2 Home Page
+Subsections:
+1.	Header and navigation.
+2.	GTC logo.
+3.	Hero section.
+4.	Institution introduction.
+5.	Welcome message.
+6.	Our teaching approach.
+7.	Classes offered.
+8.	Academic highlights.
+9.	Latest announcements.
+10.	Why Choose GTC?
+11.	Admission enquiry button.
+12.	Contact information.
+13.	Footer.
+Actions:
+•	Explore GTC.
+•	View courses.
+•	Submit admission enquiry.
+•	Apply for admission.
+•	Contact through WhatsApp.
+2.3 About Us
+Subpages:
+•	About GTC.
+•	Our Vision.
+•	Our Mission.
+•	Our Objectives.
+•	Teaching Methodology.
+•	Academic Excellence.
+•	Conceptual Clarity.
+Admin must be able to edit the website content.
+2.4 Explore
+Subpages:
+•	Classes Offered.
+•	Subjects.
+•	Teaching Methodology.
+•	Learning Facilities.
+•	Academic Activities.
+•	Examination Preparation.
+Classes and subjects must be configurable by Admin.
+2.5 Admissions
+Subpages:
+•	Admission Information.
+•	Eligibility and Classes.
+•	Admission Enquiry.
+•	Online Application Form.
+•	Application Submission Confirmation.
+Admission enquiry form fields
+•	Student Name.
+•	Date of Birth.
+•	Applying Class.
+•	Parent Name.
+•	Parent Mobile Number.
+•	Email (optional).
+•	Previous School (optional).
+•	Subjects Required.
+•	Preferred Learning Mode.
+•	Additional Information.
+Admission workflow
+1.	Visitor opens admission page.
+2.	Visitor submits enquiry or application.
+3.	Data is saved in Firestore.
+4.	Admin receives notification.
+5.	Admin reviews the application.
+6.	Admin updates application status.
+7.	Admin contacts the parent.
+8.	On approval, Admin creates the official student record.
+9.	Admin links the student to the parent account.
+Public applications must not automatically create student login accounts.
+2.6 Announcements
+•	General Notices.
+•	Academic Announcements.
+•	Holiday Announcements.
+•	Examination Updates.
+•	Important Information.
+Only published and publicly approved notices should appear on the public website.
+2.7 Gallery
+•	Classroom Gallery.
+•	Learning Activities.
+•	Academic Events.
+•	Institution Activities.
+Admin controls image uploads and publication. Obtain appropriate consent before publishing identifiable student photographs.
+2.8 Contact Us
+•	GTC Address.
+•	Contact Number.
+•	WhatsApp.
+•	Email.
+•	Location Map.
+•	Enquiry Form.
+2.9 Privacy and Legal Pages
+•	Privacy Policy.
+•	Terms and Conditions.
+•	Data Protection Information.
+________________________________________
+PART 3 – LOGIN SYSTEM
+3.1 Login Page
+Display four separate login options:
+1.	Admin Login.
+2.	Teacher Login.
+3.	Student Login.
+4.	Parent Login.
+Each role must have its own authentication flow and dashboard.
+3.2 Common Login Functions
+•	Username or registered login ID.
+•	Password.
+•	Show/Hide Password.
+•	Forgot Password.
+•	Secure Login.
+•	Logout.
+•	Session Expiration.
+•	Account Status Verification.
+3.3 Role Redirection
+Role	Destination
+Admin	Admin Dashboard
+Teacher	Teacher Dashboard
+Student	Student Dashboard
+Parent	Parent Dashboard
+Never trust the role supplied by the frontend. Verify role and account status using secure backend-controlled authorization.
+________________________________________
+PART 4 – ADMIN PORTAL
+Admin has full authorized system control.
+4.1 Admin Dashboard
+Subsections:
+•	Total Students.
+•	Total Teachers.
+•	Total Parents.
+•	Active Classes.
+•	Today's Attendance.
+•	Pending Leave Requests.
+•	Pending Admission Applications.
+•	Recent Announcements.
+•	Recent Activities.
+•	System Health.
+•	Database Connection Status.
+Actions:
+•	View Details.
+•	Open Module.
+•	Search Records.
+•	View Notifications.
+4.2 Student Management
+Subpages:
+•	Student Dashboard.
+•	Add Student.
+•	Student List.
+•	Student Profile.
+•	Edit Student.
+•	Student Academic History.
+•	Promote Student.
+•	Transfer or Deactivate Student.
+•	Archived Students.
+Student profile fields:
+•	Student ID.
+•	Roll Number.
+•	Full Name.
+•	Photograph.
+•	Date of Birth.
+•	Gender (optional).
+•	Class.
+•	Section.
+•	Academic Year.
+•	Parent ID.
+•	Parent Contact.
+•	Admission Date.
+•	Account Status.
+Actions:
+•	Add.
+•	View.
+•	Edit.
+•	Assign Class.
+•	Link Parent.
+•	Change Section.
+•	Promote.
+•	Deactivate.
+•	Archive.
+•	Restore.
+Only Admin can create or permanently delete official student records.
+4.3 Teacher Management
+Subpages:
+•	Add Teacher.
+•	Teacher List.
+•	Teacher Profile.
+•	Assign Class.
+•	Assign Subject.
+•	Staff Declaration.
+•	Staff Documents.
+•	Staff Attendance.
+•	Staff Account Status.
+Teacher information:
+•	Staff ID.
+•	Full Name.
+•	Photograph.
+•	Qualification.
+•	Specialization.
+•	Contact Number.
+•	Email.
+•	Address.
+•	Joining Date.
+•	Assigned Classes.
+•	Assigned Subjects.
+•	Account Status.
+Actions:
+•	Add Teacher.
+•	Edit Profile.
+•	Assign Classes.
+•	Assign Subjects.
+•	Activate/Deactivate.
+•	Reset Account Access.
+4.4 Parent Management
+Subpages:
+•	Add Parent.
+•	Parent List.
+•	Parent Profile.
+•	Link Student.
+•	Linked Children.
+•	Parent Contact Details.
+•	Parent Login Status.
+Parent information:
+•	Parent ID.
+•	Name.
+•	Mobile Number.
+•	Email.
+•	Address.
+•	Linked Student IDs.
+•	Account Status.
+Important:
+One parent account must support multiple children.
+A parent can switch between linked children's profiles after logging in.
+Only Admin can create or approve parent-child account relationships.
+4.5 Class Management
+Subpages:
+•	Add Class.
+•	Class List.
+•	Add Section.
+•	Subject Management.
+•	Assign Teacher.
+•	Class Student List.
+•	Academic Year Management.
+Actions:
+•	Create Class.
+•	Edit Class.
+•	Add Section.
+•	Add Subject.
+•	Assign Teacher.
+•	Assign Students.
+•	Deactivate Class.
+4.6 Attendance Management
+Subpages:
+•	Today's Attendance.
+•	Class-wise Attendance.
+•	Section-wise Attendance.
+•	Monthly Attendance Register.
+•	Attendance Calendar.
+•	Attendance History.
+•	Attendance Lock.
+Register interface:
+•	Serial Number.
+•	Roll Number.
+•	Student Name.
+•	Date columns.
+•	Present (P).
+•	Absent (A).
+•	Leave (L).
+•	Attendance Percentage.
+Actions:
+•	Select Class.
+•	Select Section.
+•	Select Month.
+•	Mark P/A/L.
+•	Save Attendance.
+•	Edit Before Lock.
+•	Lock Monthly Register.
+•	View History.
+•	Export Register.
+After locking a register, teachers must have view-only access. Only authorized Admin action can unlock it.
+4.7 Examination Management
+Subpages:
+•	Create Examination.
+•	Examination List.
+•	Examination Details.
+•	Subject Configuration.
+•	Question Configuration.
+•	Publish Examination Results.
+Actions:
+•	Create Exam.
+•	Set Exam Name.
+•	Set Academic Year.
+•	Select Classes.
+•	Add Subjects.
+•	Configure Maximum Marks.
+•	Configure Questions.
+•	Publish or Close Examination.
+4.8 Marks Management
+Subpages:
+•	Marks Dashboard.
+•	Select Examination.
+•	Select Class.
+•	Select Subject.
+•	Question-wise Marks Entry.
+•	Either/Or Question Configuration.
+•	Marks Verification.
+•	Published Results.
+Actions:
+•	Enter Marks.
+•	Edit Marks.
+•	Save Marks.
+•	Verify Marks.
+•	Publish Results.
+•	Revoke Publication with authorization.
+Support:
+•	Part A.
+•	Part B.
+•	Part C.
+•	Question-wise allocation.
+•	Either/Or questions.
+•	Subject total.
+•	Examination total.
+Grade configuration:
+Marks	Grade
+90–100	A+
+80–89	A
+70–79	B+
+60–69	B
+50–59	C
+35–49	D
+Below 35	Needs Improvement
+Grades must be calculated from configurable grading rules.
+4.9 Progress Card
+Subpages:
+•	Progress Card Setup.
+•	Select Student.
+•	Academic Performance.
+•	Teacher Remarks.
+•	Preview.
+•	Publish.
+•	Download PDF.
+Required information:
+•	GTC Logo.
+•	Institution Name.
+•	Student Name.
+•	Roll Number.
+•	Class.
+•	Examination.
+•	Subject-wise Marks.
+•	Grades.
+•	Teacher Remarks.
+•	Authorized Signature.
+Use the custom signature text/design "GEETHA".
+4.10 Leave Management
+Subpages:
+•	Student Leave Requests.
+•	Teacher Leave Requests.
+•	Pending Requests.
+•	Approved Requests.
+•	Rejected Requests.
+•	Leave History.
+Actions:
+•	View Application.
+•	Approve.
+•	Reject.
+•	Add Remarks.
+•	View Previous Requests.
+Approved and rejected requests must remain permanently stored unless properly archived under an approved retention policy.
+4.11 Announcements
+Subpages:
+•	Create Announcement.
+•	Announcement List.
+•	Edit Announcement.
+•	Class-wise Announcement.
+•	Publish.
+•	Schedule.
+•	Archive.
+•	Announcement History.
+Actions:
+•	Add Title.
+•	Enter Message.
+•	Select Audience.
+•	Select Class.
+•	Publish.
+•	Unpublish.
+•	Edit.
+•	Archive.
+4.12 Certificate Management
+Subpages:
+•	Certificate Dashboard.
+•	Certificate Templates.
+•	Create Certificate.
+•	Select Student.
+•	Certificate Preview.
+•	Generate PDF.
+•	Download.
+•	Certificate History.
+4.13 Website Management
+Subpages:
+•	Home Page Editor.
+•	About Us Editor.
+•	Explore Page Editor.
+•	Admissions Editor.
+•	Announcements.
+•	Gallery Management.
+•	Contact Information.
+•	Footer Management.
+4.14 User Management
+Subpages:
+•	All Users.
+•	Admin Accounts.
+•	Teacher Accounts.
+•	Student Accounts.
+•	Parent Accounts.
+•	Role Assignment.
+•	Account Activation.
+•	Account Deactivation.
+•	Password Reset.
+4.15 Master Control Panel
+Subpages:
+•	Module Management.
+•	Role Permissions.
+•	User Access Control.
+•	Academic Year.
+•	Institution Settings.
+•	Feature Configuration.
+•	Notification Settings.
+Admin must be able to switch each module ON/OFF individually.
+4.16 Database Management
+Subpages:
+•	Database Connection.
+•	Database Health.
+•	Synchronization Status.
+•	Backup Management.
+•	Restore Management.
+•	Audit Logs.
+•	Storage Management.
+________________________________________
+PART 5 – TEACHER PORTAL
+5.1 Dashboard
+•	Assigned Classes.
+•	Total Assigned Students.
+•	Today's Attendance.
+•	Pending Marks.
+•	Recent Announcements.
+5.2 My Profile
+•	Personal Details.
+•	Qualification.
+•	Contact Information.
+•	Assigned Subjects.
+•	Change Password.
+5.3 My Classes
+•	Class List.
+•	Section List.
+•	Student List.
+•	Class Details.
+•	Student Profiles.
+5.4 Attendance
+•	Select Class.
+•	Select Section.
+•	Select Month.
+•	View Register.
+•	Mark Attendance.
+•	Save Attendance.
+•	Attendance History.
+Teachers cannot edit locked registers.
+5.5 Examination
+•	Examination List.
+•	Examination Details.
+•	Assigned Subjects.
+5.6 Marks Entry
+•	Select Class.
+•	Select Examination.
+•	Select Subject.
+•	Question-wise Marks.
+•	Either/Or Questions.
+•	Save Marks.
+•	Submit for Verification.
+5.7 Student Progress
+•	Student Performance.
+•	Subject Marks.
+•	Attendance History.
+•	Teacher Remarks.
+5.8 Leave Management
+•	Apply Leave.
+•	Leave Status.
+•	Leave History.
+5.9 Announcements
+•	General Announcements.
+•	Class Announcements.
+•	Examination Updates.
+5.10 Documents
+•	Staff Declaration.
+•	Shared Documents.
+•	Personal Documents.
+5.11 Account Settings
+•	Profile Settings.
+•	Change Password.
+•	Logout.
+________________________________________
+PART 6 – STUDENT PORTAL
+6.1 Dashboard
+•	Welcome Message.
+•	Student Profile.
+•	Attendance Summary.
+•	Latest Marks.
+•	Announcements.
+6.2 My Profile
+•	Student Name.
+•	Photograph.
+•	Roll Number.
+•	Class.
+•	Section.
+•	Parent Information.
+6.3 My Attendance
+•	Daily Attendance.
+•	Monthly Calendar.
+•	Present Days.
+•	Absent Days.
+•	Leave Days.
+•	Attendance Percentage.
+6.4 My Examinations
+•	Examination List.
+•	Examination Details.
+•	Published Examination Results.
+6.5 My Marks
+•	Subject-wise Marks.
+•	Question-wise Marks.
+•	Examination Total.
+•	Grade.
+6.6 Progress Cards
+•	View Progress Card.
+•	Teacher Remarks.
+•	Download PDF.
+6.7 Announcements
+•	General Notices.
+•	Class Notices.
+•	Holiday Notices.
+•	Examination Updates.
+6.8 Leave Application
+•	Apply Leave.
+•	Application Status.
+•	Leave History.
+6.9 Certificates
+•	Available Certificates.
+•	View Certificate.
+•	Download Certificate.
+6.10 Account Settings
+•	Profile.
+•	Password.
+•	Logout.
+Students must only access their own academic records.
+________________________________________
+PART 7 – PARENT PORTAL
+7.1 Dashboard
+•	Parent Profile.
+•	Linked Children.
+•	Latest Announcements.
+•	Pending Information.
+7.2 Child Selection
+•	View All Linked Children.
+•	Select Child.
+•	Switch Child Profile.
+One parent account can access multiple linked children.
+7.3 Child Profile
+•	Student Name.
+•	Roll Number.
+•	Class.
+•	Section.
+•	Academic Information.
+7.4 Attendance
+•	Daily Attendance.
+•	Monthly Attendance Calendar.
+•	Attendance Percentage.
+•	Attendance History.
+7.5 Academic Performance
+•	Examination Results.
+•	Subject-wise Marks.
+•	Grades.
+•	Published Results.
+7.6 Progress Cards
+•	View Progress.
+•	Teacher Remarks.
+•	Download PDF.
+7.7 Announcements
+•	General Notices.
+•	Class Announcements.
+•	Holidays.
+•	Examination Updates.
+7.8 Leave Management
+•	Apply Leave for Child.
+•	Select Child.
+•	Leave Reason.
+•	Start Date.
+•	End Date.
+•	Submit Application.
+•	Application Status.
+•	Leave History.
+7.9 Teacher Information
+•	Assigned Teacher.
+•	Subject.
+•	Authorized Contact Information.
+7.10 Parent Account
+•	Parent Profile.
+•	Contact Details.
+•	Change Password.
+•	Logout.
+Parents must never access information belonging to children not linked to their account.
+________________________________________
+PART 8 – MASTER CONTROL PANEL
+The Master Control Panel is available only to Admin.
+8.1 Individual Module Controls
+Every module must have:
+•	Module Name.
+•	Module Description.
+•	ON/OFF Switch.
+•	Allowed Roles.
+•	Permission Settings.
+•	Status.
+•	Last Updated.
+Modules:
+1.	Student Management.
+2.	Teacher Management.
+3.	Parent Management.
+4.	Class Management.
+5.	Attendance.
+6.	Examination.
+7.	Marks.
+8.	Progress Cards.
+9.	Leave Management.
+10.	Announcements.
+11.	Certificates.
+12.	Website Management.
+13.	User Management.
+14.	Database Management.
+8.2 Important Toggle Behaviour
+When Admin disables a module:
+•	Hide it from unauthorized navigation.
+•	Block direct route access.
+•	Reject unauthorized backend operations.
+•	Preserve all existing database records.
+•	Do not delete module data.
+•	Record the configuration change in audit logs.
+Enabling a module must restore its authorized access.
+________________________________________
+PART 9 – DATABASE ARCHITECTURE
+Use Firebase Cloud Firestore as the centralized production database.
+9.1 Required Collections
+Collection	Purpose
+users	All user login accounts
+students	Student profiles
+teachers	Teacher profiles
+parents	Parent profiles
+parent_student_links	Parent-child relationships
+classes	Class information
+sections	Class sections
+subjects	Subject information
+teacher_assignments	Teacher-class-subject assignments
+attendance	Daily attendance records
+attendance_locks	Locked attendance registers
+examinations	Examination details
+exam_subjects	Subject configurations
+question_configs	Question-wise mark setup
+marks	Student marks
+progress_cards	Student progress information
+leave_requests	Student and teacher applications
+announcements	Notices
+certificates	Generated certificate information
+admission_enquiries	Public enquiries
+admission_applications	Admission applications
+website_content	Public website content
+gallery	Published gallery images
+module_settings	Module ON/OFF configuration
+role_permissions	Role access settings
+institution_settings	GTC branding and settings
+audit_logs	Important activity records
+notifications	User notifications
+backups	Backup metadata
+9.2 Essential Data Relationships
+•	One parent → Multiple children.
+•	One student → One or more linked parent accounts, if authorized.
+•	One teacher → Multiple assigned classes.
+•	One class → Multiple sections.
+•	One class → Multiple subjects.
+•	One examination → Multiple subjects.
+•	One student → Multiple attendance records.
+•	One student → Multiple examination results.
+Use stable document IDs and explicit relationship documents. Do not rely on display names as database identifiers.
+9.3 Attendance Document Fields
+•	Student ID.
+•	Class ID.
+•	Section ID.
+•	Date.
+•	Status.
+•	Marked By.
+•	Created At.
+•	Updated At.
+Use a unique record identity for each student and date to prevent duplicate attendance.
+9.4 Marks Document Fields
+•	Student ID.
+•	Examination ID.
+•	Subject ID.
+•	Question Marks.
+•	Part A.
+•	Part B.
+•	Part C.
+•	Either/Or Selection.
+•	Total Marks.
+•	Grade.
+•	Verification Status.
+•	Published Status.
+•	Created By.
+•	Updated At.
+9.5 Parent-Child Relationship Fields
+•	Parent ID.
+•	Student ID.
+•	Relationship Type.
+•	Verification Status.
+•	Created By.
+•	Created At.
+•	Active Status.
+Only approved relationships must grant parent access.
+________________________________________
+PART 10 – SECURITY AND PERMISSIONS
+10.1 Role Permission Matrix
+Feature	Admin	Teacher	Student	Parent
+Dashboard	Full	Own	Own	Own
+Student records	Full	Assigned	Own	Linked children
+Teacher records	Full	Own	Limited	Limited
+Parent records	Full	Own	Limited	Own
+Attendance	Full	Assigned classes	View own	View children
+Attendance locking	Yes	No	No	No
+Examination setup	Full	View assigned	View published	View published
+Marks entry	Full	Assigned	No	No
+Marks viewing	Full	Assigned	Own	Linked children
+Progress cards	Full	View assigned	Own	Linked children
+Leave approval	Full	No	No	No
+Leave application	Full	Own	Own	Children
+Announcements	Full	View	View	View
+Certificate generation	Full	No	No	No
+User creation	Full	No	No	No
+Module settings	Full	No	No	No
+Database settings	Full	No	No	No
+All permissions must be enforced in the backend, not merely by hiding buttons.
+10.2 Security Requirements
+•	Firebase Authentication.
+•	Role-based authorization.
+•	Firestore Security Rules.
+•	Secure Cloud Functions.
+•	Validate all inputs.
+•	Protect parent-child relationships.
+•	Restrict student records.
+•	Prevent unauthorized deletion.
+•	Secure uploaded documents.
+•	Log important administrative actions.
+•	Use secure environment configuration.
+•	Never expose service account credentials.
+________________________________________
+PART 11 – USER INTERFACE DESIGN
+11.1 Official Colour Palette
+Element	Colour
+Primary	#047857
+Dark Green	#064E3B
+Light Green	#F0FDF4
+White	#FFFFFF
+Background	#F8FAFC
+Main Text	#1F2937
+Secondary Text	#64748B
+11.2 Interface Requirements
+•	Professional education theme.
+•	Responsive desktop and mobile design.
+•	Separate sidebar for each portal.
+•	Consistent navigation.
+•	Clean dashboard cards.
+•	Search and filtering.
+•	Confirmation dialogs.
+•	Form validation.
+•	Loading indicators.
+•	Empty states.
+•	Error messages.
+•	Success notifications.
+•	Accessible buttons.
+•	Responsive tables.
+Attendance must use a spreadsheet-style register instead of card-based attendance entry.
+________________________________________
+PART 12 – PROJECT FOLDER STRUCTURE
+GTC/
+•	public/
+o	assets/
+o	logo/
+•	src/
+o	components/
+o	layouts/
+o	pages/
+	public/
+	admin/
+	teacher/
+	student/
+	parent/
+o	modules/
+	authentication/
+	students/
+	teachers/
+	parents/
+	classes/
+	attendance/
+	examinations/
+	marks/
+	progress/
+	leave/
+	announcements/
+	certificates/
+	admissions/
+	website/
+	settings/
+o	services/
+	firebase.ts
+	authentication.ts
+	database.ts
+	storage.ts
+o	hooks/
+o	contexts/
+o	permissions/
+o	routes/
+o	utils/
+o	styles/
+o	types/
+o	App.tsx
+o	main.tsx
+•	firestore.rules
+•	firestore.indexes.json
+•	firebase.json
+•	package.json
+•	README.md
+________________________________________
+PART 13 – DEVELOPMENT AND TESTING PLAN
+Phase 1 – Foundation
+•	Create project.
+•	Install dependencies.
+•	Configure Firebase.
+•	Create folder structure.
+•	Create GTC logo and colour theme.
+Phase 2 – Public Website
+•	Home.
+•	About Us.
+•	Explore.
+•	Admissions.
+•	Announcements.
+•	Gallery.
+•	Contact.
+Phase 3 – Authentication
+•	Admin login.
+•	Teacher login.
+•	Student login.
+•	Parent login.
+•	Secure role redirection.
+Phase 4 – Admin Portal
+•	Dashboard.
+•	Student management.
+•	Teacher management.
+•	Parent management.
+•	Class management.
+Phase 5 – Academic Modules
+•	Attendance.
+•	Examinations.
+•	Marks.
+•	Progress cards.
+Phase 6 – Communication Modules
+•	Leave.
+•	Announcements.
+•	Notifications.
+•	Certificates.
+Phase 7 – Parent and Student Portals
+•	Child selection.
+•	Student dashboard.
+•	Parent dashboard.
+•	Academic information.
+Phase 8 – Master Control
+•	Module toggles.
+•	Permissions.
+•	Website management.
+•	Institution settings.
+•	Database management.
+Phase 9 – Security and Quality Testing
+•	Login testing.
+•	Role testing.
+•	Database read/write testing.
+•	Parent-child access testing.
+•	Attendance locking.
+•	Marks publishing.
+•	Multiple-device synchronization.
+•	Backup and restore testing.
+•	Mobile responsiveness.
+Phase 10 – Deployment
+•	Configure production Firebase.
+•	Deploy Cloud Functions.
+•	Deploy Firestore Rules.
+•	Publish website.
+•	Connect official domain.
+•	Test production HTTPS.
+•	Prepare Android application integration.
+________________________________________
+PART 14 – NON-NEGOTIABLE DEVELOPMENT RULES
+1.	Build from scratch with organized source code.
+2.	Do not use localStorage as the main database.
+3.	Do not create dummy production student records.
+4.	Do not silently delete records.
+5.	Do not use hardcoded login credentials.
+6.	Do not create fake database connection indicators.
+7.	Do not claim a feature is completed without testing it.
+8.	All portals must use the same production database.
+9.	Parent access must support multiple linked children.
+10.	Teacher profiles must remain private.
+11.	Admin must control individual module availability.
+12.	Disabled modules must preserve their data.
+13.	Every form must have proper validation.
+14.	Every save operation must report success or failure accurately.
+15.	All critical operations must be logged.
+16.	Maintain database backups and recovery procedures.
+17.	Keep the project easy to maintain and expand.
+18.	Do not rebuild unrelated working modules when fixing an individual module.
+________________________________________
+FINAL PROJECT OBJECTIVE
+Deliver a complete, secure, responsive and production-ready GEETHA TUITION CENTRE Management System.
+The final product must have:
+•	One official public website.
+•	Four separate login portals.
+•	Complete module-wise navigation.
+•	Centralized Firebase database.
+•	Real-time synchronization.
+•	Role-based permissions.
+•	Individual Admin module controls.
+•	Online admission applications.
+•	Parent accounts supporting multiple children.
+•	Academic and administrative management.
+•	Android-compatible user experience.
+Development principle: Design → Develop → Connect Database → Test → Approve → Deploy.
+Every development phase must be tested and approved before moving to the next phase.
+IMPORTANT GTC PROJECT SPECIFICATION UPDATE:
+Apply the following mandatory changes to the complete GTC system.
+1.	OFFICIAL COLOUR THEME
+Use a mixed three-colour identity throughout the entire application:
+•	Charcoal Black: #171717
+•	Aurora Green: #39C95A
+•	Crimson Red: #A31C1B
+Colour usage:
+•	Charcoal Black for navigation, sidebars, headings and footer.
+•	Aurora Green for primary buttons, active states and highlights.
+•	Crimson Red for alerts, warnings and destructive actions.
+•	White and light grey for content backgrounds.
+Apply the same design system to:
+•	Public Website
+•	Admin Portal
+•	Teacher Portal
+•	Student Portal
+•	Parent Portal
+•	Android-compatible interface
+2.	ONLINE ADMISSION FORM
+The public website MUST contain a complete working admission form.
+Include:
+•	Student Details
+•	Date of Birth
+•	Student Photograph
+•	Previous School
+•	Applying Class
+•	Parent Details
+•	Parent Mobile Number
+•	Email
+•	Residential Address
+•	Subject Selection
+•	Learning Mode
+•	Parent Declaration
+•	Submission Confirmation
+Save every application in the Firebase admission_applications collection.
+Admin must be able to review, approve, reject and manage applications.
+Do not automatically create student accounts from public applications.
+3.	ADMIN STAFF CLASS ALLOCATION
+Create a dedicated Staff Class Allocation module inside the Admin Dashboard.
+Required functions:
+•	Select Academic Year.
+•	Select Teacher.
+•	Select Class.
+•	Select Section.
+•	Select Subject.
+•	Save Allocation.
+•	Edit Allocation.
+•	Deactivate Allocation.
+•	View Allocation History.
+•	View Teacher Workload.
+One teacher must be assignable to multiple classes, sections and subjects.
+Teachers must only access the classes and subjects assigned by Admin.
+Implement all permissions in the backend and Firestore security rules.
+Store assignments in teacher_assignments and changes in allocation_history.
+4.	IMPORTANT
+Update the existing project specification and implementation plan.
+Do not remove any previously approved GTC modules.
+Do not use the old green-and-white-only colour theme.
+Do not create decorative-only admission or allocation interfaces. Every form, button and save operation must be connected to real backend functionality when implemented.
+Preserve all other approved project requirements.
+GEETHA TUITION CENTRE (GTC)
+Complete Tuition Centre Management System – Feature Requirements Update
+Project: GEETHA TUITION CENTRE (GTC)
+Tagline: Committed to Academic Excellence & Conceptual Clarity
+Academic Year: 2026–2027
+Implement the following requirements in the existing GTC system. These features must work with the centralized Firebase production database and must be accessible through the appropriate Admin, Staff/Teacher, Student and Parent portals.
+Do not create fake functionality, sample records, or localStorage-based permanent storage. Preserve all existing production records and approved features.
+________________________________________
+1. Attendance Management
+Create a simple, register-style attendance system with the following exact workflow:
+Attendance workflow:
+1.	Select Class.
+2.	Select Section.
+3.	Select Date.
+4.	Display the student attendance register automatically.
+5.	Mark each student as Present (P), Absent (A), or Leave (L).
+6.	Click Save to save the attendance as an editable draft.
+7.	Allow authorized staff to review and edit the attendance.
+8.	Click Save Permanently to finalize the attendance.
+After permanent saving:
+•	Attendance must be stored permanently in Firestore.
+•	Authorized teachers cannot edit finalized attendance unless Admin permits it.
+•	Admin can unlock attendance when necessary.
+•	Every edit, save, finalization and unlock must be recorded in the audit log.
+•	Prevent duplicate attendance records for the same student and date.
+•	Show a confirmation before permanent saving.
+Attendance register layout:
+S.No	Roll No	Student Name	Attendance
+1	01	Student Name	P / A / L
+2	02	Student Name	P / A / L
+The attendance register should be easy to use on computers and mobile devices.
+Student Attendance View
+Students should be able to view their attendance in two formats:
+A. Calendar View
+•	Display the complete month's calendar.
+•	Show Present, Absent and Leave using different colours.
+•	Allow students to move between months.
+•	Selecting a date should display the attendance status for that date.
+B. Pie Chart View
+•	Display the monthly Present, Absent and Leave percentages.
+•	Show the total attendance summary.
+•	When a student clicks the Absent section of the chart, display the exact absent dates and corresponding days of the month.
+•	When a student clicks the Present or Leave section, show the corresponding dates.
+Parents should be able to view the same attendance information for their linked children.
+________________________________________
+2. Student Leave Application
+Create a simple leave application form in the Student Portal.
+Required fields:
+1.	From Date – required.
+2.	Number of Days – required.
+3.	Reason for Leave – optional.
+Workflow:
+1.	Student opens Leave Application.
+2.	Selects the From Date.
+3.	Enters the Number of Days.
+4.	Enters the Reason, if applicable.
+5.	Clicks Submit.
+The system should calculate and display the leave period based on the selected date and number of days.
+After submission:
+•	Save the leave request permanently in Firestore.
+•	Generate a unique leave request ID.
+•	Show submission confirmation.
+•	Display the request in the Admin Portal.
+•	Admin and authorized staff can view the request.
+•	Admin can approve or reject it with remarks.
+•	Student can view the status and leave history.
+•	Parent can view leave requests for linked children.
+•	Approved leave should be reflected appropriately in attendance.
+•	Never automatically delete leave application records.
+Leave statuses: Pending, Approved and Rejected.
+________________________________________
+3. Global Announcements
+Create a centralized Announcement System.
+Announcements must be visible across the relevant sections of the GTC system, rather than appearing only on one page.
+Display announcements in:
+•	Public Website, when marked public.
+•	Admin Dashboard.
+•	Teacher Dashboard.
+•	Student Dashboard.
+•	Parent Dashboard.
+•	Relevant portal announcement sections.
+•	A common announcement notification area across portal pages.
+Admin controls:
+•	Create announcement.
+•	Edit announcement.
+•	Publish or unpublish.
+•	Select audience.
+•	Select specific classes or sections.
+•	Set publication date.
+•	Set expiry date, if required.
+•	Archive old announcements.
+Audience options:
+•	Everyone.
+•	Teachers.
+•	Students.
+•	Parents.
+•	Selected classes or sections.
+•	Public website visitors.
+Announcements should update across connected devices after publication. Users should only see announcements intended for their audience.
+________________________________________
+4. Installable GTC App
+Make the GTC website an installable Progressive Web App (PWA).
+Users should be able to install GTC on supported Android devices and computers using the browser's Install App or Add to Home Screen option.
+Requirements:
+•	GTC app name and professional icon.
+•	GTC logo and branding.
+•	Mobile-friendly responsive interface.
+•	App-like navigation.
+•	HTTPS hosting.
+•	Web app manifest.
+•	Service worker.
+•	Appropriate offline fallback page.
+•	Secure login and session management.
+•	Push notifications where supported and where users have granted permission.
+The installed app must connect to the same centralized Firebase production database as the website.
+Important: Installing the PWA must not create a separate database or separate student records. Website and installed app must always use the same authorized production data.
+________________________________________
+5. Permanent GTC Logo and Branding Management
+Create a centralized GTC logo management system.
+Admin functionality:
+•	Upload a new GTC logo.
+•	Preview the logo.
+•	Confirm and save the new logo.
+•	Replace the previous logo when required.
+Logo update behaviour:
+When Admin changes and saves the GTC logo, the updated logo must automatically appear throughout the entire system.
+Update it in:
+•	Public Website.
+•	Login Page.
+•	Admin Portal.
+•	Teacher Portal.
+•	Student Portal.
+•	Parent Portal.
+•	Dashboard headers.
+•	Navigation bars.
+•	Announcements, where appropriate.
+•	Progress Cards.
+•	Mark/Rank Cards.
+•	Certificates.
+•	Downloadable PDFs.
+•	App icon or branding assets where applicable.
+Use one centralized logo source. Do not hardcode separate logo images in individual pages.
+Once the Admin saves a new logo, it must remain the active logo across all devices and pages. Use proper cache updating so old logos do not continue appearing after an update.
+Do not change the logo automatically. Only an authorized Admin can replace it.
+________________________________________
+6. Admin Master Control Panel – Module ON/OFF
+Admin must have complete control over the availability of system modules.
+Create a Master Control Panel with individual ON/OFF switches.
+Requirements:
+•	Every major module must have its own ON/OFF switch.
+•	Admin can enable or disable a module whenever required.
+•	Disabled modules should disappear from the relevant portal navigation.
+•	Direct access to disabled module routes must also be blocked.
+•	Backend operations must respect the module's disabled status.
+•	Disabling a module must not delete its existing data.
+•	When Admin enables the module again, its existing records must become accessible according to permissions.
+•	Changes must be recorded in audit logs.
+Module availability and role permissions should be controlled separately.
+For example, enabling Attendance does not automatically give every user permission to edit attendance.
+________________________________________
+7. Birthday Cards and Birthday Management
+Create a Birthday Management feature.
+Student birthday information:
+•	Student name.
+•	Date of birth.
+•	Class and section.
+•	Student photo, if available.
+Requirements:
+•	Automatically identify birthdays based on the date of birth.
+•	Display today's birthdays on the Admin Dashboard.
+•	Display appropriate birthday cards in relevant student and parent portals.
+•	Allow Admin to create and upload birthday card designs.
+•	Provide professionally designed GTC birthday card templates.
+•	Include the GTC logo and birthday greeting.
+•	Allow authorized Admin to preview, generate and download birthday cards.
+•	Avoid publicly displaying sensitive student information.
+Birthday cards should use the current centrally managed GTC logo.
+________________________________________
+8. Examination Creation and Staff Mark Allocation
+Create a complete examination creation and marks-entry workflow.
+A. Admin Creates an Examination/Test
+Admin should be able to:
+1.	Open Examination Management.
+2.	Click Create New Test.
+3.	Enter test/examination name.
+4.	Select academic year.
+5.	Select class.
+6.	Select section, if applicable.
+7.	Select subject.
+8.	Select examination date.
+9.	Enter maximum marks.
+10.	Enter the total number of questions.
+11.	Configure question-wise maximum marks.
+12.	Configure Parts A, B and C if required.
+13.	Configure either/or questions where applicable.
+14.	Select the Staff/Teacher responsible for entering marks.
+15.	Save and assign the examination.
+Important: During test creation, the system must ask Admin to configure the number of questions and their maximum marks. The question configuration must be stored and made available to the assigned staff member.
+B. Staff Marks Entry
+The assigned staff member should see the test in their Teacher Portal.
+Staff must only access examinations assigned to them and the classes/subjects they are authorized to handle.
+The marks-entry screen should display:
+Roll No	Student Name	Q1	Q2	Q3	Q4	Total
+01	Student Name	Marks	Marks	Marks	Marks	Auto
+02	Student Name	Marks	Marks	Marks	Marks	Auto
+Requirements:
+•	Display every configured question number automatically.
+•	Enter marks question by question for each student.
+•	Enforce the maximum marks configured for each question.
+•	Calculate totals automatically.
+•	Support configured either/or questions.
+•	Show missing marks and validation errors.
+•	Allow saving as a draft.
+•	Allow staff to edit before submitting.
+•	Submit completed marks to Admin for verification.
+Staff must not publish final results.
+C. Admin Verification and Publication
+After staff submits marks:
+1.	Admin receives a pending verification notification.
+2.	Admin opens the submitted examination.
+3.	Admin checks student-wise marks.
+4.	Admin checks question-wise marks and totals.
+5.	Admin can request corrections or make authorized corrections.
+6.	Admin verifies the entries.
+7.	Admin clicks Publish Results.
+Only after Admin publishes the results should students and parents be able to view the official results.
+Maintain the original marks, correction history, verification status and publication history in the database and audit logs.
+Result statuses: Draft, Submitted, Correction Required, Verified and Published.
+________________________________________
+9. Student Portal – Two Separate Result Sections
+The Student Portal must contain two separate sections for examination results.
+Section 1: Question-Wise Marks
+Display detailed question-wise marks for every published test.
+Example:
+Question No.	Maximum Marks	Obtained Marks
+Q1	5	4
+Q2	5	5
+Q3	10	8
+Q4	10	7
+Total	30	24
+Requirements:
+•	Select examination.
+•	Select subject.
+•	View each question number.
+•	View maximum marks.
+•	View obtained marks.
+•	View total marks.
+•	View examination date.
+•	Download the question-wise result as PDF.
+Only published marks should be visible to students.
+Section 2: Marks and Rank Card
+Create a professionally formatted, automatically generated GTC Marks and Rank Card.
+It should include:
+•	GTC logo.
+•	GTC name and tagline.
+•	Academic year.
+•	Student name.
+•	Roll number.
+•	Class and section.
+•	Examination name.
+•	Subject-wise marks.
+•	Total marks, where applicable.
+•	Percentage.
+•	Grade.
+•	Class rank, when officially calculated.
+•	Teacher remarks, if available.
+•	Authorized GTC signature.
+The card must be generated automatically from verified and published marks.
+Rank calculation:
+•	Calculate rank using the published examination results for the relevant class and examination.
+•	Students with equal total marks should receive equal rank, using a consistent ranking method.
+•	Do not calculate or display rank until all required results have been verified and published.
+•	Clearly indicate the basis of ranking.
+Download options:
+•	Download individual Marks and Rank Card as PDF.
+•	Download question-wise marks as PDF.
+•	Use a clean, printable A4 layout.
+•	Ensure the GTC logo and all marks display correctly.
+Parents should also be able to view and download published results for their linked children.
+________________________________________
+10. Learning Materials Upload
+Create a centralized Learning Materials module for Admin and Staff.
+Admin Upload
+Admin can:
+•	Upload study materials.
+•	Upload PDFs.
+•	Upload notes.
+•	Upload worksheets.
+•	Upload question papers.
+•	Upload images and other approved learning documents.
+•	Select class.
+•	Select section, if applicable.
+•	Select subject.
+•	Enter material title and description.
+•	Select publication date.
+•	Publish or unpublish materials.
+•	Edit or archive materials.
+Staff Upload
+Authorized staff can:
+•	Upload subject-related notes.
+•	Upload worksheets.
+•	Upload revision materials.
+•	Upload practice questions.
+•	Select only their assigned classes and subjects.
+•	Edit or remove their own unpublished uploads, subject to Admin permissions.
+Student and Parent Access
+•	Students can view and download materials assigned to their class and section.
+•	Parents can view and download materials for their linked children.
+•	Materials must be organized by class, subject and upload date.
+•	Display the title, subject, uploaded-by name and date.
+•	Do not expose private documents to unauthorized users.
+Store uploaded files securely in Firebase Storage and their metadata in Firestore. Apply file-type and file-size validation.
+________________________________________
+11. Database and Synchronization Requirements
+All features above must use the same centralized Firebase production database.
+Use:
+•	Firebase Authentication.
+•	Cloud Firestore.
+•	Firebase Storage.
+•	Cloud Functions where required.
+•	Firestore Security Rules.
+•	Audit logs.
+Store attendance, leave applications, examinations, question configurations, marks, published results, announcements, birthday information, logo settings and learning material metadata centrally.
+The website and installed PWA must show the same authorized data.
+Do not use localStorage as the primary database.
+Do not display a successful database connection message unless an actual database connection/read-write health check succeeds.
+________________________________________
+12. Permissions and Security
+Admin
+•	Full system administration.
+•	Manage modules and permissions.
+•	Manage attendance locks.
+•	Create tests and assign staff.
+•	Verify and publish marks.
+•	Manage announcements, logo and birthday cards.
+•	Upload and manage all learning materials.
+•	Manage student and staff records.
+Staff/Teacher
+•	Access assigned classes, sections and subjects.
+•	Mark attendance for authorized classes.
+•	Edit attendance before finalization, according to permissions.
+•	Enter marks for assigned examinations.
+•	Upload materials for assigned classes and subjects.
+•	View relevant student progress.
+Student
+•	View personal attendance.
+•	Submit leave applications.
+•	View announcements.
+•	View published question-wise marks.
+•	Download published Marks and Rank Cards.
+•	View and download authorized learning materials.
+Parent
+•	Access only verified linked children.
+•	View attendance and published results.
+•	Submit or view leave applications for linked children.
+•	View announcements and learning materials.
+All permissions must be enforced by the backend and Firestore Security Rules, not just by hiding buttons or pages.
+________________________________________
+13. Implementation Instructions
+Update the existing GTC project carefully.
+1.	Review the current source code and database structure before changing anything.
+2.	Preserve existing production records and working modules.
+3.	Do not rebuild the project from scratch.
+4.	Do not insert fake student, teacher, attendance or marks records.
+5.	Implement the features in small, testable phases.
+6.	Test each workflow using authorized test accounts.
+7.	Test mobile, desktop and installed PWA layouts.
+8.	Test database persistence and cross-device synchronization.
+9.	Test security permissions for every portal.
+10.	Provide a list of changed files and clear instructions for running and testing the updates.
+Final acceptance requirement: The complete attendance workflow, leave application, global announcements, centralized logo, Admin module controls, birthday cards, examination creation, staff question-wise marks entry, Admin verification and publication, student result sections, automatic Marks and Rank Cards, and learning material uploads must work with real Firebase data before being marked as completed.
+

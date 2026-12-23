@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator directory record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "PII-isolated GTC portal user profile linked to a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student", "parent"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "linkedEntityId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "PublicSiteConfig": {
+      "title": "PublicSiteConfig",
+      "description": "Publicly readable GTC institutional branding, tagline, academic year, and public website copy.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "shortName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "logoVersion": { "type": "integer" },
+        "heroTitle": { "type": "string", "maxLength": 200 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "officeHours": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "mapsUrl": { "type": "string", "maxLength": 500 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "shortName", "academicYear", "updatedBy", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Publicly visible campus gallery metadata (stores external/local path URL, never base64 blobs).",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["published", "hidden"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "title", "imageUrl", "status", "updatedBy", "updatedAt"]
+    },
+    "AcademicClass": {
+      "title": "AcademicClass",
+      "description": "Active academic class configuration published to the public Courses & Classes page and portals.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "description": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "name", "academicYear", "status", "updatedBy", "updatedAt"]
+    },
+    "ClassSection": {
+      "title": "ClassSection",
+      "description": "Section/batch subdivision under an academic class.",
+      "type": "object",
+      "properties": {
+        "sectionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sectionId", "classId", "name", "status", "updatedBy", "updatedAt"]
+    },
+    "TeacherRecord": {
+      "title": "TeacherRecord",
+      "description": "Faculty/staff directory record (PII-isolated to Admin or bound Firebase ownerUid).",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "qualification": { "type": "string", "maxLength": 120 },
+        "specialization": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "staffCode", "fullName", "status", "updatedBy", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Official GTC enrolled student record (strictly PII-isolated to Admin or bound Firebase owner).",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentCode": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "sectionName": { "type": "string", "maxLength": 40 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentCode", "rollNumber", "fullName", "className", "academicYear", "status", "updatedBy", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance record isolated to Admin or bound student ownerUid.",
+      "type": "object",
+      "properties": {
+        "recordId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 8, "maxLength": 12 },
+        "status": { "type": "string", "enum": ["Present", "Absent", "Leave"] },
+        "remarks": { "type": "string", "maxLength": 240 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "markedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordId", "studentId", "classId", "date", "status", "markedBy", "updatedAt"]
+    },
+    "Examination": {
+      "title": "Examination",
+      "description": "Scheduled examination blueprint and metadata managed by Admin.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "maxMarks": { "type": "integer" },
+        "examDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["Draft", "Published", "Archived"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examName", "classId", "subjectName", "maxMarks", "status", "updatedBy", "updatedAt"]
+    },
+    "StudentMark": {
+      "title": "StudentMark",
+      "description": "Verified student examination score isolated to Admin or bound student ownerUid.",
+      "type": "object",
+      "properties": {
+        "markId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalMarks": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 12 },
+        "status": { "type": "string", "enum": ["Draft", "Verified", "Published"] },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["markId", "examId", "studentId", "totalMarks", "maxMarks", "status", "updatedBy", "updatedAt"]
+    },
+    "ProgressCard": {
+      "title": "ProgressCard",
+      "description": "Published student progress & rank card summary isolated to Admin or bound ownerUid.",
+      "type": "object",
+      "properties": {
+        "cardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 12 },
+        "teacherRemarks": { "type": "string", "maxLength": 400 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cardId", "studentId", "examName", "academicYear", "updatedBy", "updatedAt"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Student/staff leave application with terminal state lock and Admin review.",
+      "type": "object",
+      "properties": {
+        "leaveId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "fromDate": { "type": "string", "minLength": 8, "maxLength": 12 },
+        "toDate": { "type": "string", "minLength": 8, "maxLength": 12 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["leaveId", "requesterUid", "applicantName", "fromDate", "toDate", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official GTC announcement with explicit audience and publication status.",
+      "type": "object",
+      "properties": {
+        "announcementId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "audience": { "type": "string", "enum": ["Everyone", "Public", "Students", "Parents", "Teachers"] },
+        "isPublic": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Draft", "Published", "Archived"] },
+        "publishDate": { "type": "string", "maxLength": 20 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementId", "title", "message", "audience", "isPublic", "status", "publishDate", "createdBy", "updatedAt"]
+    },
+    "CertificateRecord": {
+      "title": "CertificateRecord",
+      "description": "Issued GTC certificate metadata isolated to Admin or bound recipient ownerUid.",
+      "type": "object",
+      "properties": {
+        "certificateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificateNumber": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "issueDate": { "type": "string", "maxLength": 20 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "issuedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certificateId", "certificateNumber", "studentId", "recipientName", "title", "issueDate", "issuedBy", "updatedAt"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Publicly submitted online admission enquiry/application; write-once by applicant, reviewed strictly by Admin.",
+      "type": "object",
+      "properties": {
+        "applicationCode": { "type": "string", "minLength": 4, "maxLength": 48, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "applyingClass": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "parentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentMobile": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "status": { "type": "string", "enum": ["Pending", "Contacted", "Approved", "Rejected", "Enrolled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationCode", "studentName", "applyingClass", "parentName", "parentMobile", "status", "createdAt", "updatedAt"]
+    },
+    "ModuleSwitch": {
+      "title": "ModuleSwitch",
+      "description": "Master Control Panel ON/OFF module configuration synced across web, PWA, and Android clients.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "isEnabled": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "name", "isEnabled", "updatedBy", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable Admin-only security & administrative audit log record.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "module": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["admin", "teacher", "student", "parent"] },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "action", "module", "actorUid", "actorRole", "createdAt"]
+    },
+    "SyncSnapshot": {
+      "title": "SyncSnapshot",
+      "description": "Admin-authorized centralized database sync checkpoint metadata.",
+      "type": "object",
+      "properties": {
+        "snapshotId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalStudents": { "type": "integer" },
+        "totalClasses": { "type": "integer" },
+        "totalTeachers": { "type": "integer" },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "syncedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["snapshotId", "totalStudents", "totalClasses", "totalTeachers", "academicYear", "syncedBy", "syncedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Trusted Firebase Admin UID registry (strictly admin-only read/write)." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "PII-isolated GTC portal user accounts." },
+    "/public_site/{docId}": { "schema": { "$ref": "#/entities/PublicSiteConfig" }, "description": "Public GTC website branding, tagline, logo metadata, and academic year." },
+    "/website_content/{docId}": { "schema": { "$ref": "#/entities/PublicSiteConfig" }, "description": "Editable public website content & contact details mirror." },
+    "/gallery/{itemId}": { "schema": { "$ref": "#/entities/GalleryItem" }, "description": "Published campus gallery items (URLs only, never base64 blobs)." },
+    "/classes/{classId}": { "schema": { "$ref": "#/entities/AcademicClass" }, "description": "Academic classes published for GTC Courses & Classes and portal selectors." },
+    "/sections/{sectionId}": { "schema": { "$ref": "#/entities/ClassSection" }, "description": "Academic class sections and batches." },
+    "/teachers/{teacherId}": { "schema": { "$ref": "#/entities/TeacherRecord" }, "description": "Faculty/staff directory records (Admin or bound ownerUid)." },
+    "/students/{studentId}": { "schema": { "$ref": "#/entities/StudentRecord" }, "description": "Enrolled GTC student roster (PII-isolated to Admin or bound student ownerUid)." },
+    "/attendance/{recordId}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Daily attendance records (Admin or bound ownerUid)." },
+    "/examinations/{examId}": { "schema": { "$ref": "#/entities/Examination" }, "description": "Examination configurations and schedules." },
+    "/marks/{markId}": { "schema": { "$ref": "#/entities/StudentMark" }, "description": "Verified student examination marks (Admin or bound ownerUid)." },
+    "/progress_cards/{cardId}": { "schema": { "$ref": "#/entities/ProgressCard" }, "description": "Student progress and rank card summaries (Admin or bound ownerUid)." },
+    "/leave_requests/{leaveId}": { "schema": { "$ref": "#/entities/LeaveRequest" }, "description": "Leave applications with Admin approval and terminal-state locking." },
+    "/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" }, "description": "GTC announcements; public notices readable publicly, internal notices restricted to Admin." },
+    "/certificates/{certificateId}": { "schema": { "$ref": "#/entities/CertificateRecord" }, "description": "Issued certificates metadata (Admin or bound ownerUid)." },
+    "/admissions/{applicationId}": { "schema": { "$ref": "#/entities/AdmissionApplication" }, "description": "Online admission applications submitted by applicants and managed strictly by Admin." },
+    "/admission_applications/{applicationId}": { "schema": { "$ref": "#/entities/AdmissionApplication" }, "description": "Organized online admission applications collection (write-once Pending create, Admin review)." },
+    "/modules/{moduleKey}": { "schema": { "$ref": "#/entities/ModuleSwitch" }, "description": "Master Control Panel module ON/OFF flags readable by clients and writable only by Admin." },
+    "/module_settings/{moduleKey}": { "schema": { "$ref": "#/entities/ModuleSwitch" }, "description": "Organized module settings collection synchronized from Master Control Panel." },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable Admin-only security and CRUD audit trail." },
+    "/sync_snapshots/{snapshotId}": { "schema": { "$ref": "#/entities/SyncSnapshot" }, "description": "Centralized Firestore synchronization audit checkpoints (Admin-only)." }
+  }
+}
